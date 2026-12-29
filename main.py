@@ -200,3 +200,15 @@ if __name__ == "__main__":
     else:
         print("🌸 爱丽丝启动中...")
         client.run(DISCORD_BOT_TOKEN)
+
+class PingHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(b"Alice Bot is running")
+
+    def do_HEAD(self):
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.end_headers()
